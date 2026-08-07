@@ -3,7 +3,6 @@ import express from 'express';
 export default function(db) {
   const router = express.Router();
 
-  // Get all payments
   router.get('/', async (req, res) => {
     try {
       const payments = await db.all(
@@ -15,7 +14,6 @@ export default function(db) {
     }
   });
 
-  // Get payments for customer
   router.get('/customer/:id', async (req, res) => {
     try {
       const payments = await db.all(
@@ -28,7 +26,6 @@ export default function(db) {
     }
   });
 
-  // Create payment
   router.post('/', async (req, res) => {
     const { customer_id, supplier_id, amount, payment_method, receipt_image, notes } = req.body;
     try {
@@ -37,7 +34,6 @@ export default function(db) {
         [customer_id, supplier_id, amount, payment_method, receipt_image, notes]
       );
 
-      // Update customer balance
       if (customer_id) {
         await db.run(
           'UPDATE customers SET balance = balance - ?, total_payments = total_payments + ? WHERE id = ?',

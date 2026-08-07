@@ -3,7 +3,6 @@ import express from 'express';
 export default function(db) {
   const router = express.Router();
 
-  // Get customer statement
   router.get('/customer/:id', async (req, res) => {
     try {
       const customer = await db.get(
@@ -36,7 +35,6 @@ export default function(db) {
     }
   });
 
-  // Get supplier statement
   router.get('/supplier/:id', async (req, res) => {
     try {
       const supplier = await db.get(

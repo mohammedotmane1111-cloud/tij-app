@@ -9,7 +9,6 @@ class Database {
   }
 
   initialize() {
-    // Create data directory if it doesn't exist
     const dir = path.dirname(this.dbPath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
@@ -26,7 +25,6 @@ class Database {
   }
 
   createTables() {
-    // Customers Table
     this.db.run(`
       CREATE TABLE IF NOT EXISTS customers (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -44,7 +42,6 @@ class Database {
       )
     `);
 
-    // Suppliers Table
     this.db.run(`
       CREATE TABLE IF NOT EXISTS suppliers (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,7 +57,6 @@ class Database {
       )
     `);
 
-    // Transactions Table
     this.db.run(`
       CREATE TABLE IF NOT EXISTS transactions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -78,7 +74,6 @@ class Database {
       )
     `);
 
-    // Payments Table
     this.db.run(`
       CREATE TABLE IF NOT EXISTS payments (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -92,17 +87,6 @@ class Database {
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (customer_id) REFERENCES customers(id),
         FOREIGN KEY (supplier_id) REFERENCES suppliers(id)
-      )
-    `);
-
-    // Previous Balance Table
-    this.db.run(`
-      CREATE TABLE IF NOT EXISTS previous_balances (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        customer_id INTEGER UNIQUE,
-        previous_balance REAL DEFAULT 0,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (customer_id) REFERENCES customers(id)
       )
     `);
 

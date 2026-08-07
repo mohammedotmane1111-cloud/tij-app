@@ -3,7 +3,6 @@ import express from 'express';
 export default function(db) {
   const router = express.Router();
 
-  // Get all suppliers
   router.get('/', async (req, res) => {
     try {
       const suppliers = await db.all(
@@ -15,7 +14,6 @@ export default function(db) {
     }
   });
 
-  // Get supplier by ID
   router.get('/:id', async (req, res) => {
     try {
       const supplier = await db.get(
@@ -31,7 +29,6 @@ export default function(db) {
     }
   });
 
-  // Create supplier
   router.post('/', async (req, res) => {
     const { name, phone, email, address } = req.body;
     try {
@@ -45,7 +42,6 @@ export default function(db) {
     }
   });
 
-  // Update supplier
   router.put('/:id', async (req, res) => {
     const { name, phone, email, address } = req.body;
     try {
@@ -59,7 +55,6 @@ export default function(db) {
     }
   });
 
-  // Delete supplier
   router.delete('/:id', async (req, res) => {
     try {
       await db.run('DELETE FROM suppliers WHERE id = ?', [req.params.id]);
