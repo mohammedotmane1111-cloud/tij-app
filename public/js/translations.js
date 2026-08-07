@@ -1,4 +1,4 @@
-// Language translations
+// Translations
 const translations = {
   ar: {
     dashboard: 'لوحة التحكم',
@@ -131,21 +131,8 @@ function switchLanguage(lang) {
     document.body.dir = 'ltr';
     document.body.classList.add('ltr');
   }
-  
-  updatePageLanguage();
 }
 
 function t(key) {
   return translations[currentLanguage][key] || translations['ar'][key];
 }
-
-function updatePageLanguage() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = t(el.dataset.i18n);
-  });
-}
-
-// Initialize language on page load
-window.addEventListener('load', () => {
-  switchLanguage(currentLanguage);
-});
