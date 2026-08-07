@@ -1,0 +1,75 @@
+/* RTL Styles */
+.app-container {
+    direction: rtl;
+}
+
+.sidebar {
+    right: 0;
+    left: auto;
+    border-left: none;
+    border-right: 3px solid #667eea;
+}
+
+.main-content {
+    margin-right: 250px;
+    margin-left: 0;
+}
+
+.nav-item {
+    border-left: none;
+    border-right: 3px solid transparent;
+    padding-right: 2rem;
+    padding-left: 2rem;
+    text-align: right;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    border-right-color: #667eea;
+}
+
+th {
+    text-align: right;
+}
+
+.close {
+    float: right;
+}
+
+/* LTR Override */
+body.ltr .app-container {
+    direction: ltr;
+}
+
+body.ltr .sidebar {
+    left: 0;
+    right: auto;
+    border-right: none;
+    border-left: 3px solid #667eea;
+}
+
+body.ltr .main-content {
+    margin-right: 0;
+    margin-left: 250px;
+}
+
+body.ltr .nav-item {
+    border-right: none;
+    border-left: 3px solid transparent;
+    padding-right: 2rem;
+    padding-left: 2rem;
+    text-align: left;
+}
+
+body.ltr .nav-item:hover,
+body.ltr .nav-item.active {
+    border-left-color: #667eea;
+}
+
+body.ltr th {
+    text-align: left;
+}
+
+body.ltr .close {
+    float: left;
+}
